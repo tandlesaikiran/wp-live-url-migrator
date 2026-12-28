@@ -18,3 +18,12 @@ MIT License — Copyright (c) 2026 Tandle Saikiran.
 
 ## Author
 **Tandle Saikiran** — [Portfolio](https://webzap.in/) · [LinkedIn](https://www.linkedin.com/in/tandlesaikiran/)
+
+
+## Pre-Launch Migration Checklist (cPanel & Production)
+- [ ] Export a full database backup (`.sql`) and confirm files are zipped before running search & replace.
+- [ ] - [ ] Run **Dry-Run Mode** first to preview exact table/row counts across serialized & JSON-escaped fields.
+- [ ] - [ ] Keep `wp_posts.guid` unchanged unless strictly moving a brand-new staging build to production.
+- [ ] - [ ] Flush object cache, page cache, Elementor CSS, and rewrite rules (`Settings > Permalinks > Save`).
+- [ ] - [ ] Verify HTTPS redirects, mixed-content warnings, forms, and checkout flows on the live domain.
+- [ ] 
