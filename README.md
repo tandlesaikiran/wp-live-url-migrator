@@ -1,29 +1,19 @@
-# WP Live URL Migrator
+# WP Live URL Migrator — Serialization-Safe DB Search & Replace
 
-Serialization-safe WordPress database URL and domain search-replace plugin for migrating sites cleanly (e.g., `localhost` to live HTTPS) without breaking serialized PHP options or page builder JSON payloads.
+Safely migrate WordPress databases from `http://localhost/...` or staging URLs to live HTTPS domains across **every database table**.
 
 ## Features
-- **Serialization-Safe Engine:** Safely recalculates string byte lengths inside serialized PHP arrays and objects across all WordPress database tables.
-- **JSON-Escaped URL Support:** Handles escaped URLs (`https:\/\/...`) used by Elementor, Gutenberg blocks, ACF, and REST payloads.
-- **Dry-Run Preview:** Inspect exact table and row match counts before modifying the database.
-- **Safety Controls:** Built-in JSON backup export, `guid` column protection, and automatic object/rewrite cache flush after migration.
+- **True PHP Serialization-Safe Replacement:** Properly unserializes, replaces recursively, and re-serializes arrays/objects (options, widgets, theme mods, page builders) without corrupting byte counts.
+- **JSON-Escaped URL Support:** Also replaces escaped JSON URLs (`http:\/\/localhost`) used by Elementor, Gutenberg & REST payloads.
+- **Dry-Run Preview Mode:** Inspect exact affected tables, rows, and match counts before altering a single database row.
+- **One-Click JSON Backup Download:** Export tables cleanly before running a live migration.
+- **Table Multi-Select & GUID Safety:** Skip `guid` columns by default; choose all or specific tables.
+- **Post-Migration Cleanup:** Automatically flushes rewrite rules, object cache, and Elementor CSS cache.
+- **Audit Log:** Stores the last 20 Dry-Run and Live migrations in wp-admin.
 
 ## Installation
-1. Upload `wp-live-url-migrator.php` to `wp-content/plugins/wp-live-url-migrator/` (or upload via WordPress Admin).
-2. Activate **WP Live URL Migrator** in **Plugins**.
-3. Run a **Dry-Run** first, export a backup, and execute the live search-replace.
+1. Zip `wp-live-url-migrator` and upload via **Plugins → Add New → Upload Plugin**.
+2. Open **Tools → Live URL Migrator**.
 
 ## License
-MIT License — Copyright (c) 2026 Tandle Saikiran.
-
-## Author
-**Tandle Saikiran** — [Portfolio](https://webzap.in/) · [LinkedIn](https://www.linkedin.com/in/tandlesaikiran/)
-
-
-## Pre-Launch Migration Checklist (cPanel & Production)
-- [ ] Export a full database backup (`.sql`) and confirm files are zipped before running search & replace.
-- [ ] - [ ] Run **Dry-Run Mode** first to preview exact table/row counts across serialized & JSON-escaped fields.
-- [ ] - [ ] Keep `wp_posts.guid` unchanged unless strictly moving a brand-new staging build to production.
-- [ ] - [ ] Flush object cache, page cache, Elementor CSS, and rewrite rules (`Settings > Permalinks > Save`).
-- [ ] - [ ] Verify HTTPS redirects, mixed-content warnings, forms, and checkout flows on the live domain.
-- [ ] 
+MIT © 2026 Tandle Saikiran
